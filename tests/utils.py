@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
-import psycopg2
+"""Utilities and SQL fixtures used by the database tests."""
+
 import os
-import numpy as np
 from datetime import datetime, timedelta
 
+import numpy as np
+import psycopg2
 
-"""
-Following queries are used to populate data to test specific features
-"""
+# Following queries are used to populate data to test specific features.
 
 sql_queries = {
     "user": """INSERT INTO public.user (
@@ -25,7 +24,7 @@ sql_queries = {
         ) VALUES (
             %s,        'COMPLETED',           'COMPLETED'::text,    10000,               'OPENQASM 2.0'::text, 'circuit format', \
             false::boolean , %s::timestamp,   %s::timestamp,        %s::timestamp,       %s::timestamp,         %s, \
-            'PASS',     'testuser1'::text,                'temp_budget1',          Null::text,         'qubits sim',         'done', 
+            'PASS',     'testuser1'::text,                'temp_budget1',          Null::text,         'qubits sim',         'done',
             true::boolean )  \
             ; """,
     "budget": """INSERT INTO public.budget (name, note, owner, credits) VALUES \
@@ -73,7 +72,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
         cur.execute(clear_table_sql)
 
     if table_name == "user":
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             identity = "testuser" + str(i)
             email = identity + "@lrz.de"
             values = (identity, email)
@@ -85,7 +84,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
         cur.execute("""TRUNCATE public.budget CASCADE;""")
         cur.execute("""TRUNCATE public.target_specification CASCADE;""")
         cur.execute(sql_queries["target_specification"])
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             id = i
             identity = "testuser" + str(id)
             name = "temp_budget" + str(id)
@@ -97,7 +96,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
                 ),
             )
 
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             id = i
             time_difference = end_date - start_date
             total_seconds = int(time_difference.total_seconds())
@@ -121,6 +120,5 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
 
 
 if __name__ == "__main__":
-    pass
     insert_random_data("user", 20)
     insert_random_data("circuit_job", 20)
