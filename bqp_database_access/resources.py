@@ -20,7 +20,6 @@
 
 import json
 from importlib.resources import files
-from typing import Optional
 from warnings import warn
 
 from pony.orm import db_session  # type: ignore
@@ -258,7 +257,7 @@ def update_resource_info(
 
 
 @db_session
-def fetch_resource_info(name: str) -> Optional[tuple[int, str, str]]:
+def fetch_resource_info(name: str) -> tuple[int, str, str] | None:
     """Fetch the qubits, connectivity and instructions of a resource"""
 
     quantum_db = open_database()
@@ -272,7 +271,7 @@ def fetch_resource_info(name: str) -> Optional[tuple[int, str, str]]:
 
 
 @db_session
-def fetch_resource_num_queued_jobs(name: str) -> Optional[int]:
+def fetch_resource_num_queued_jobs(name: str) -> int | None:
     """Fetch the number of queued jobs for a resource"""
 
     quantum_db = open_database()

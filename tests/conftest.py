@@ -24,7 +24,8 @@ def delete_local_database() -> None:
     try:
         db = open_database()
         db_path = Path(db.provider.pool.filename).resolve()
-    except Exception:
+    except (AttributeError, OSError) as e:
+        print(f"Error occurred while trying to get database path: {e}")
         db_path = _test_db_path()
 
     # open_database() caches the Database object; drop it so the next call

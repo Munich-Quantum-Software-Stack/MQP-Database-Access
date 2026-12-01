@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
-import psycopg2
 import os
+
+import psycopg2
 
 # --- Configuration ---
 # DB_NAME = 'quantumdb'

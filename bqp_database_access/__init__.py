@@ -36,4 +36,4 @@ def create_app():
     Compatibility app factory for integrations expecting this symbol.
     """
 
-    return None
+    return

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Utilities and SQL fixtures used by the database tests."""
 
 import os
@@ -73,7 +72,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
         cur.execute(clear_table_sql)
 
     if table_name == "user":
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             identity = "testuser" + str(i)
             email = identity + "@lrz.de"
             values = (identity, email)
@@ -85,7 +84,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
         cur.execute("""TRUNCATE public.budget CASCADE;""")
         cur.execute("""TRUNCATE public.target_specification CASCADE;""")
         cur.execute(sql_queries["target_specification"])
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             id = i
             identity = "testuser" + str(id)
             name = "temp_budget" + str(id)
@@ -97,7 +96,7 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
                 ),
             )
 
-        for i in range(0, n_entries):
+        for i in range(n_entries):
             id = i
             time_difference = end_date - start_date
             total_seconds = int(time_difference.total_seconds())
@@ -121,6 +120,5 @@ def insert_random_data(table_name, n_entries=10, clear_table=True):
 
 
 if __name__ == "__main__":
-    pass
     insert_random_data("user", 20)
     insert_random_data("circuit_job", 20)
