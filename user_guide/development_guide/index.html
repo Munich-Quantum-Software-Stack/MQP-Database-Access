@@ -990,44 +990,47 @@
 <span class="nb">cd</span><span class="w"> </span>MQP-Database-Access
 </code></pre></div>
 <h3 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h3>
-<p>To run the project locally, you need to configure your environment variables:\
-1. Locate the .env.example file in the project root
-2. Create a copy of this file and rename it to .env
-3. Open the .env file and update the configuration values to match your local setup.</p>
+<p>To run the project locally, you need to configure your environment variables:\</p>
+<ol>
+<li>Locate the .env.example file in the project root</li>
+<li>Create a copy of this file and rename it to .env</li>
+<li>Open the .env file and update the configuration values to match your local setup.</li>
+</ol>
 <h3 id="install-dependencies">Install dependencies<a class="headerlink" href="#install-dependencies" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pdm<span class="w"> </span>install
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--dev
 </code></pre></div>
 <h3 id="unit-testing-with-pytest">Unit testing with pytest<a class="headerlink" href="#unit-testing-with-pytest" title="Permanent link">&para;</a></h3>
-<p>In order for the unit-tests running, following environment-variables need to be set (test_db.db can in principle be anything except already existing files):</p>
+<p>In order for the unit-tests running, following environment-variables need to be set (test_db.db can
+in principle be anything except already existing files):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">QUANTUM_DB_TESTING</span><span class="o">=</span>TRUE
 <span class="nb">export</span><span class="w"> </span><span class="nv">QUANTUM_DB_FILENAME</span><span class="o">=</span>test_db.sqlite
 <span class="nb">export</span><span class="w"> </span><span class="nv">QUANTUM_DS_HOST</span><span class="o">=</span>ldap://localhost:8888
 </code></pre></div>
-<p>To run the tests, use pytest:
-<div class="highlight"><pre><span></span><code>pdm<span class="w"> </span>run<span class="w"> </span>pytest
-</code></pre></div></p>
+<p>To run the tests, use pytest:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest
+</code></pre></div>
 <h3 id="building-the-package">Building the Package<a class="headerlink" href="#building-the-package" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pdm<span class="w"> </span>build
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>build
 </code></pre></div>
 <h2 id="building-documentation">Building Documentation<a class="headerlink" href="#building-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Python 3.9 or newer</li>
-<li>Required Python packages:
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material<span class="w"> </span>mkdocstrings<span class="o">[</span>python<span class="o">]</span><span class="w"> </span>mkdocs-autorefs
-</code></pre></div></li>
+<li>Required Python packages:</li>
 </ul>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material<span class="w"> </span>mkdocstrings<span class="o">[</span>python<span class="o">]</span><span class="w"> </span>mkdocs-autorefs
+</code></pre></div>
 <h3 id="build-commands">Build Commands<a class="headerlink" href="#build-commands" title="Permanent link">&para;</a></h3>
-<p><strong>Install MkDocs and the Material theme:</strong>
+<p><strong>Install MkDocs and the Material theme:</strong></p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync
-</code></pre></div></p>
-<p><strong>Build the documentation:</strong>
+</code></pre></div>
+<p><strong>Build the documentation:</strong></p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build
-</code></pre></div></p>
+</code></pre></div>
 <p><strong>Local deployment:</strong></p>
-<p>Run the following and browse the documentation locally at: http://localhost:8000
+<p>Run the following and browse the documentation locally at: http://localhost:8000</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve
-</code></pre></div></p>
+</code></pre></div>
 
 
 
