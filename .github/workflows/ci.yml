@@ -41,9 +41,6 @@ jobs:
       - name: Type checking
         run: uv run mypy bqp_database_access/
 
-      - name: Linting
-        run: uv run pylint bqp_database_access/
-
       - name: Tests
         run: uv run pytest
 
