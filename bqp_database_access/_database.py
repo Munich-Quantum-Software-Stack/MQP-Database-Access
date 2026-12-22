@@ -160,7 +160,8 @@ def _define_entities(database: Database):  # pylint: disable=too-many-statements
 
         status = Required(str, default="PENDING")
         shots = Required(int)
-        circuit = Required(str)
+        # Program source is opaque text; preserve leading/trailing whitespace.
+        circuit = Required(str, autostrip=False)
         circuit_format = Required(str)
         no_modify = Required(bool, default=False)
         timestamp_submitted = Required(datetime, default=datetime.now)
@@ -384,7 +385,9 @@ def _create_database(create_tables: bool):
             create_db=True,
         )
 
+    # Explicit initialization must create the schema for PostgreSQL too.
     return _define_database(
+        create_tables=create_tables,
         provider="postgres",
         user=os.getenv("QUANTUM_DB_USER"),
         password=os.getenv("QUANTUM_DB_PASS"),
