@@ -21,19 +21,12 @@ def delete_local_database() -> None:
     Delete sqlite test database file if it exists.
     """
 
-    try:
-        db = open_database()
-        db_path = Path(db.provider.pool.filename).resolve()
-    except (AttributeError, OSError) as e:
-        print(f"Error occurred while trying to get database path: {e}")
-        db_path = _test_db_path()
-
-    # open_database() caches the Database object; drop it so the next call
-    # connects to the new file instead of the deleted one.
+    # Resolve the configured SQLite test path without opening an uninitialized
+    # Pony database, which validates tables before cleanup can occur.
+    db_path = _test_db_path()
     close_database()
+    db_path.unlink(missing_ok=True)
 
-    if db_path.exists():
-        db_path.unlink()
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -356,3 +349,5 @@ def empty_db():
     db = open_database(create_tables=True)
     yield db
     close_database()
+
+# Tracking: GTC27
